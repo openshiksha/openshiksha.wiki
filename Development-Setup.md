@@ -32,11 +32,11 @@ mysql> CREATE DATABASE openshiksha_dev;
 ```
 4. Create new user that openshiksha app can use to access mysql 
 ```
-mysql> CREATE USER 'os_user'@'localhost' IDENTIFIED BY 'socialseva';
+mysql> CREATE USER 'openshiksha_app'@'localhost' IDENTIFIED BY 'socialseva';
 ```
 5. Grant all privileges to the new user on the new database
 ```
-mysql> GRANT ALL PRIVILEGES ON openshiksha_dev.* TO 'os_user'@'localhost';
+mysql> GRANT ALL PRIVILEGES ON openshiksha_dev.* TO 'openshiksha_app'@'localhost';
 ```
 
 ## Code Checkout (`git clone`)
@@ -66,5 +66,10 @@ include <path-to-your-local-openshiksha-cabinet-repository>/devops/nginx.compile
 ```
 2. Navigate to root directory of local openshiksha-cabinet repository
 2. `devops/run.sh`
+
+## Run Django project
+
+1. `scripts/collab/update.sh`
+2. `python manage.py runserver`
 
 
