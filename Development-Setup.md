@@ -7,14 +7,64 @@
 ## Install (`sudo apt-get install`)
 
 * git { 2.20 }
-* python [ 2 ]
+* python [ 2.7 ]
+* python3 [ 3.7 ]
 * python-pip { 18.1 }
+* virtualenv { 15.1 }
 * mysql-server mysql-client { 8.0 }
+* nginx { 1.16 }
 * libmysqlclient-dev (for django mysql adapter)
 * libjpeg-dev (for pillow jpeg support)
 * python-dev (for building various pip packages like pillow, pycrypto)
 * imagemagick (for Pillow’s image.show() method to work)
 
 
-## Setup mysql with database openshiksha_dev user:root, password:socialseva
+## Database Initialization
+
+1. Follow [this](https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-18-04) guide to setup mysql root account
+2. Open mysql shell with root account 
+```
+mysql -u root -p
+```
+3. Create new database for openshiksha
+```
+mysql> CREATE DATABASE openshiksha_dev;
+```
+4. Create new user that openshiksha app can use to access mysql 
+```
+mysql> CREATE USER 'os_user'@'localhost' IDENTIFIED BY 'socialseva';
+```
+5. Grant all privileges to the new user on the new database
+```
+mysql> GRANT ALL PRIVILEGES ON openshiksha_dev.* TO 'os_user'@'localhost';
+```
+
+## Code Checkout (`git clone`)
+
+* [Openshiksha](https://github.com/openshiksha/openshiksha)
+* [Openshiksha Cabinet - QA](https://github.com/openshiksha/openshiksha-cabinet-qa)
+
+## Python Runtime Setup
+
+1. `pip install virtualenvwrapper`
+2. Append the following to your `~/.bashrc` or `~/.bash_profile`
+```
+export WORKON_HOME=$HOME/.virtualenvs
+source ~/.local/bin/virtualenvwrapper.sh
+``` 
+3. Reload shell session
+4. `mkvirtualenv openshiksha`
+5. `workon openshiksha`
+6. Navigate to root directory of local openshiksha repository
+7. `pip install -r pip-requirements.txt`
+
+## Proxy Cabinet using Nginx
+
+1. Delete the contents of `/etc/nginx/nginx.conf` and put the following single line in it:
+``` 
+include <path-to-your-local-openshiksha-cabinet-repository>/devops/nginx.compiled.conf;
+```
+2. Navigate to root directory of local openshiksha-cabinet repository
+2. `devops/run.sh`
+
 
