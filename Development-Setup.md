@@ -1,8 +1,8 @@
-**NOTE**: `{}` denotes recommended version, `[]` denotes strict version. If version not specified, assume latest
+**NOTE**: `{ }` denotes recommended version, `[ ]` denotes strict version. If version not specified, assume latest
 
 ## System Details
 
-* OS - Ubuntu {19.10}
+* OS - Ubuntu { 19.10 }
 
 ## Install (`sudo apt-get install`)
 
