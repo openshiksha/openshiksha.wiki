@@ -42,7 +42,7 @@ mysql> GRANT ALL PRIVILEGES ON openshiksha_dev.* TO 'openshiksha_app'@'localhost
 ## Code Checkout (`git clone`)
 
 * [Openshiksha](https://github.com/openshiksha/openshiksha)
-* [Openshiksha Cabinet - QA](https://github.com/openshiksha/openshiksha-cabinet-qa)
+* [Openshiksha Cabinet](https://github.com/openshiksha/openshiksha-cabinet)
 
 ## Python Runtime Setup
 
