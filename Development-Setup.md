@@ -73,3 +73,11 @@ include <path-to-your-local-openshiksha-cabinet-repository>/devops/nginx.compile
 2. `python manage.py runserver`
 
 
+## Standard Accounts
+
+The openshiksha application is initialized with the following standard accounts. The password for each account is `socialseva`.
+
+1. `root` - superuser, use this to access the django admin
+2. `openshiksha_teacher`
+3. `openshiksha_admin_school_1`
+4. `openshiksha_admin_school_2`
