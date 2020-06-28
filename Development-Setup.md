@@ -32,11 +32,15 @@ mysql> CREATE DATABASE openshiksha;
 ```
 4. Create new user that openshiksha app can use to access mysql 
 ```
-mysql> CREATE USER 'openshiksha_app'@'localhost' IDENTIFIED BY 'socialseva';
+mysql> CREATE USER 'openshiksha_app'@'localhost' IDENTIFIED BY 'Soc1alsev@';
 ```
 5. Grant all privileges to the new user on the new database
 ```
 mysql> GRANT ALL PRIVILEGES ON openshiksha.* TO 'openshiksha_app'@'localhost';
+```
+6. Grant all privileges on test database to the new user
+```
+mysql> GRANT ALL PRIVILEGES ON test_openshiksha.* TO 'openshiksha_app'@'localhost';
 ```
 
 ## Code Checkout (`git clone`)
