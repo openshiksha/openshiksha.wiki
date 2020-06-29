@@ -46,7 +46,7 @@ gcloud container clusters get-credentials <cluster-name> --zone <zone-name>
 Use the helm chart provided by [openshiksha-helm](https://github.com/openshiksha/openshiksha-helm)
 
 ```
-cd openshiksha-helm
+cd openshiksha
 helm install 
 ```
 
