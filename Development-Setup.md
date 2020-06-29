@@ -12,7 +12,7 @@
 * python-pip { 18.1 }
 * virtualenv { 15.1 }
 * mysql-server mysql-client { 8.0 }
-* nginx { 1.16 }
+* nginx { 1.14 }
 * libmysqlclient-dev (for django mysql adapter)
 * libjpeg-dev (for pillow jpeg support)
 * python-dev (for building various pip packages like pillow, pycrypto)
