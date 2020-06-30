@@ -10,7 +10,7 @@
 The entire Openshiksha application is deployed into a single Kubernetes cluster on Google Kubernetes Engine (GKE). All incoming traffic is handled by an **nginx ingress** which functions as a LoadBalancer. The following components are encapsulated as Kubernetes services and together comprise the entire application:
 
 1. **openshiksha** - the django stateless app - runs the business logic and serves the web pages
-2. **openshiksha-vault** - the stateful file server that provides access to assignment and submission files
+2. **openshiksha-cabinet** - the stateful file server that provides access to assignment and submission files
 3. **mysql** - the stateful database that backs the openshiksha django app
 
 TODO:
