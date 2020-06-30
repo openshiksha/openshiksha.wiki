@@ -44,7 +44,10 @@ gcloud container clusters get-credentials <cluster-name> --zone <zone-name>
 ### Setup secrets
 
 ```
-kubectl create secret generic mysql-credentials --from-literal mysql-root-password=<root-password> --from-literal mysql-password=<app-password> --from-literal mysql-replication-password=<replication-password>      
+kubectl create secret generic mysql-credentials --from-literal mysql-root-password='<root-password>' --from-literal mysql-password='<app-password>' --from-literal mysql-replication-password='<replication-password>'
+kubectl create secret generic openshiksha-secret --from-literal secret-key='<secret-key>' --from-literal email-host-password='<email-host-password>' --from-literal superuser-password='<superuser-password>' --from-literal school-admin-password='<openshiksha-school-admin-password>'
+# this will only work if local docker installation is authenticated with github packages. See https://help.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-docker-for-use-with-github-packages#authenticating-with-a-personal-access-token
+kubectl create secret generic regcred --from-file=.dockerconfigjson=$HOME/.docker/config.json --type=kubernetes.io/dockerconfigjson      
 ```
 
 ### Install Helm Chart
@@ -53,7 +56,14 @@ Use the helm chart provided by [openshiksha-helm](https://github.com/openshiksha
 
 ```
 # From repo root dir
-helm install <release-name> openshiksha --render-subchart-notes
+helm install <release-name> openshiksha --render-subchart-notes --set host=<website-hostname>
+```
+
+### Update Helm Chart
+
+```
+# From repo root dir
+helm upgrade <release-name> openshiksha --render-subchart-notes --set host=<website-hostname>
 ```
 
 ### Check the External IP address exposed by the nginx-ingress to access the Application
