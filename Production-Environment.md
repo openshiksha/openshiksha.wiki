@@ -41,6 +41,12 @@ Setup kubectl context to point to the cluster that you plan to deploy to. For gc
 gcloud container clusters get-credentials <cluster-name> --zone <zone-name>
 ```
 
+### Setup secrets
+
+```
+kubectl create secret generic mysql-credentials --from-literal mysql-root-password=<root-password> --from-literal mysql-password=<app-password> --from-literal mysql-replication-password=<replication-password>      
+```
+
 ### Install Helm Chart
 
 Use the helm chart provided by [openshiksha-helm](https://github.com/openshiksha/openshiksha-helm)
