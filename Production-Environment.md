@@ -53,7 +53,7 @@ Use the helm chart provided by [openshiksha-helm](https://github.com/openshiksha
 
 ```
 cd openshiksha
-helm install 
+helm install <release-name> --render-subchart-notes
 ```
 
 ### Check the External IP address exposed by the nginx-ingress to access the Application
