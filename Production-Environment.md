@@ -52,8 +52,8 @@ kubectl create secret generic mysql-credentials --from-literal mysql-root-passwo
 Use the helm chart provided by [openshiksha-helm](https://github.com/openshiksha/openshiksha-helm)
 
 ```
-cd openshiksha
-helm install <release-name> --render-subchart-notes
+# From repo root dir
+helm install <release-name> openshiksha --render-subchart-notes
 ```
 
 ### Check the External IP address exposed by the nginx-ingress to access the Application
