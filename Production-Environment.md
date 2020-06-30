@@ -38,14 +38,17 @@ To perform DevOps and to update the deployment, the following tools must be inst
 Setup kubectl context to point to the cluster that you plan to deploy to. For gcloud this requires:
 
 ```
+gcloud config set project <project-name>
 gcloud container clusters get-credentials <cluster-name> --zone <zone-name>
 ```
 
 ### Setup secrets
 
-```
+```bash
 kubectl create secret generic mysql-credentials --from-literal mysql-root-password='<root-password>' --from-literal mysql-password='<app-password>' --from-literal mysql-replication-password='<replication-password>'
+
 kubectl create secret generic openshiksha-secret --from-literal secret-key='<secret-key>' --from-literal email-host-password='<email-host-password>' --from-literal superuser-password='<superuser-password>' --from-literal school-admin-password='<openshiksha-school-admin-password>'
+
 # this will only work if local docker installation is authenticated with github packages. See https://help.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-docker-for-use-with-github-packages#authenticating-with-a-personal-access-token
 kubectl create secret generic regcred --from-file=.dockerconfigjson=$HOME/.docker/config.json --type=kubernetes.io/dockerconfigjson      
 ```
