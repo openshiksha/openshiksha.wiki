@@ -59,14 +59,14 @@ Use the helm chart provided by [openshiksha-helm](https://github.com/openshiksha
 
 ```
 # From repo root dir
-helm install <release-name> openshiksha --render-subchart-notes --set host=<website-hostname>
+helm install <release-name> openshiksha --render-subchart-notes --set host=<website-hostname> --set tag=<qa|prod>
 ```
 
 ### Update Helm Chart
 
 ```
 # From repo root dir
-helm upgrade <release-name> openshiksha --render-subchart-notes --set host=<website-hostname>
+helm upgrade <release-name> openshiksha --render-subchart-notes --set host=<website-hostname> --set tag=<qa|prod>
 ```
 
 ### Check the External IP address exposed by the nginx-ingress to access the Application
