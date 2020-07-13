@@ -53,9 +53,18 @@ kubectl create secret generic openshiksha-secret --from-literal secret-key='<sec
 kubectl create secret generic regcred --from-file=.dockerconfigjson=$HOME/.docker/config.json --type=kubernetes.io/dockerconfigjson      
 ```
 
-### Install Helm Chart
+### Install Helm Charts
 
-Use the helm chart provided by [openshiksha-helm](https://github.com/openshiksha/openshiksha-helm)
+First install the cert-manager helm chart provided by [openshiksha-helm](https://github.com/openshiksha/openshiksha-helm) into a `cert-manager` namespace
+
+```
+kubectl create namespace cert-manager
+
+# From repo root dir
+helm install cert-manager cert-manager --namespace cert-manager --render-subchart-notes
+```
+
+Then install the openshiksha helm chart provided by [openshiksha-helm](https://github.com/openshiksha/openshiksha-helm)
 
 ```
 # From repo root dir
@@ -74,4 +83,20 @@ helm upgrade <release-name> openshiksha --render-subchart-notes --set host=<webs
 ```
 kubectl get services
 ```
+
+### DNS setup
+
+The External IP address obtained in the previous step should be set as the DNS A Record value. The default openshiksha helm chart configuration enables access at the `www.` subdomain. If the default configuration is deployed, ensure that another DNS A Record is created for the `www.` subdomain, pointing to the same IP address.
+
+### CI/CD Integration
+
+To automatically deploy openshiksha and openshiksha-cabinet builds to a newly deployed cluster, update the following secrets in Github with the values for the new cluster:
+
+* `GKE_<ENV>_CLUSTER_NAME` - cluster name in GKE for new cluster 
+* `GKE_<ENV>_CLUSTER_RELEASE` - release name used while installing openshiksha helm chart
+* `GKE_<ENV>_PROJECT_ID` - project ID in GKE for the project that the cluster resides in
+* `GKE_<ENV>_SA_KEY` - JSON key file contents for the GKE project's default service account (this key should be generated from GKE)
+* `GKE_<ENV>_ZONE_ID` - GKE zone that the cluster is deployed in
+
+**NOTE**: Make sure the above secrets are accessible to both the openshiksha and openshiksha-cabinet repos 
 
