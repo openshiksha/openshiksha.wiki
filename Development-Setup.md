@@ -69,7 +69,7 @@ source ~/.local/bin/virtualenvwrapper.sh
 include <path-to-your-local-openshiksha-cabinet-repository>/devops/nginx.compiled.conf;
 ```
 2. Navigate to root directory of local openshiksha-cabinet repository
-2. `devops/run.sh`
+2. `scripts/run.sh`
 
 ## Run Django project
 
