@@ -28,8 +28,7 @@ To perform DevOps and to update the deployment, the following tools must be inst
 
 1. [kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl)
 2. [helm (v3)](https://helm.sh/docs/intro/install/)
-3. [gcloud](https://cloud.google.com/sdk/install) - If updating deployment in GKE
-4. Local Kubernetes runtime - If testing the kubernetes deployment locally, such as minikube
+3. [gcloud](https://cloud.google.com/sdk/install)
 
 ## Deployment
 
@@ -49,7 +48,7 @@ kubectl create secret generic mysql-credentials --from-literal mysql-root-passwo
 
 kubectl create secret generic openshiksha-secret --from-literal secret-key='<secret-key>' --from-literal email-host-password='<email-host-password>' --from-literal superuser-password='<superuser-password>' --from-literal school-admin-password='<openshiksha-school-admin-password>'
 
-# this will only work if local docker installation is authenticated with github packages. See https://help.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-docker-for-use-with-github-packages#authenticating-with-a-personal-access-token
+ 
 kubectl create secret generic regcred --from-file=.dockerconfigjson=$HOME/.docker/config.json --type=kubernetes.io/dockerconfigjson      
 ```
 
@@ -98,5 +97,69 @@ To automatically deploy openshiksha and openshiksha-cabinet builds to a newly de
 * `GKE_<ENV>_SA_KEY` - JSON key file contents for the GKE project's default service account (this key should be generated from GKE)
 * `GKE_<ENV>_ZONE_ID` - GKE zone that the cluster is deployed in
 
-**NOTE**: Make sure the above secrets are accessible to both the openshiksha and openshiksha-cabinet repos 
+**NOTE**: Make sure the above secrets are accessible to both the openshiksha and openshiksha-cabinet repos
+
+### Local Reproduction of Production Environment (Ubuntu)
+
+1. Install microk8s
+
+```
+sudo snap install microk8s --classic
+```
+
+2. Configure group membership for microk8s
+
+```
+sudo usermod -a -G microk8s $USER
+```
+
+3. Logout and Login to activate new group membership
+4. Enable microk8s add-ons
+
+```
+microk8s enable dns storage helm3
+```
+
+5. Pull down the latest docker images for openshiksha and openshiksha-cabinet and import them into microk8s  (This will only work if local docker installation is authenticated with github packages. See https://help.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-docker-for-use-with-github-packages#authenticating-with-a-personal-access-token)
+
+```
+docker pull docker.pkg.github.com/openshiksha/openshiksha/openshiksha:<qa|prod>
+docker pull docker.pkg.github.com/openshiksha/openshiksha-cabinet/openshiksha-cabinet:<qa|prod>
+
+docker save docker.pkg.github.com/openshiksha/openshiksha/openshiksha:<qa|prod> > openshiksha.tar
+docker save docker.pkg.github.com/openshiksha/openshiksha-cabinet/openshiksha-cabinet:<qa|prod> > openshiksha-cabinet.tar
+
+microk8s ctr image import openshiksha.tar
+microk8s ctr image import openshiksha-cabinet.tar
+
+# verify that images are imported
+microk8s ctr images ls
+```
+
+6. Setup secrets
+
+```bash
+microk8s kubectl create secret generic mysql-credentials --from-literal mysql-root-password='<root-password>' --from-literal mysql-password='<app-password>' --from-literal mysql-replication-password='<replication-password>'
+
+microk8s kubectl create secret generic openshiksha-secret --from-literal secret-key='<secret-key>' --from-literal email-host-password='<email-host-password>' --from-literal superuser-password='<superuser-password>' --from-literal school-admin-password='<openshiksha-school-admin-password>'
+```
+
+7. Install the openshiksha helm chart provided by [openshiksha-helm](https://github.com/openshiksha/openshiksha-helm)
+
+```
+# From repo root dir
+microk8s helm3 install <release-name> openshiksha --set host=openshiksha-local.org --set tag=<qa|prod> --set ingress.tls=false --set ingress.legacyHostEnabled=false --set image.pullPolicy=IfNotPresent
+```
+
+8. Add host override for Load Balancer IP Address exposed by the nginx-ingress to access the Application
+
+```
+microk8s kubectl get services
+# copy the Cluster IP value for the Load Balancer
+sudo vi /etc/hosts
+# Add the following line at the end of the file
+<copied-IP-address> openshiksha-local.org
+```
+
+9. Access the local deployment at http://openshiksha-local.org
 
