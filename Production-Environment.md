@@ -114,20 +114,16 @@ sudo usermod -a -G microk8s $USER
 4. Enable microk8s add-ons
 
 ```
-microk8s enable dns storage helm3
+microk8s enable dns storage helm3 rbac
 ```
 
 5. Pull down the latest docker images for openshiksha and openshiksha-cabinet and import them into microk8s  (This will only work if local docker installation is authenticated with github packages. See https://help.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-docker-for-use-with-github-packages#authenticating-with-a-personal-access-token)
 
 ```
-docker pull docker.pkg.github.com/openshiksha/openshiksha/openshiksha:<qa|prod>
-docker pull docker.pkg.github.com/openshiksha/openshiksha-cabinet/openshiksha-cabinet:<qa|prod>
+# choose tag
+export ENV_TAG=<qa|prod>
 
-docker save docker.pkg.github.com/openshiksha/openshiksha/openshiksha:<qa|prod> > openshiksha.tar
-docker save docker.pkg.github.com/openshiksha/openshiksha-cabinet/openshiksha-cabinet:<qa|prod> > openshiksha-cabinet.tar
-
-microk8s ctr image import openshiksha.tar
-microk8s ctr image import openshiksha-cabinet.tar
+docker pull docker.pkg.github.com/openshiksha/openshiksha/openshiksha:$ENV_TAG && docker pull docker.pkg.github.com/openshiksha/openshiksha-cabinet/openshiksha-cabinet:$ENV_TAG && docker save docker.pkg.github.com/openshiksha/openshiksha/openshiksha:$ENV_TAG > openshiksha.tar && docker save docker.pkg.github.com/openshiksha/openshiksha-cabinet/openshiksha-cabinet:$ENV_TAG > openshiksha-cabinet.tar && microk8s ctr image import openshiksha.tar && microk8s ctr image import openshiksha-cabinet.tar && rm openshiksha.tar && rm openshiksha-cabinet.tar
 
 # verify that images are imported
 microk8s ctr images ls
