@@ -17,7 +17,7 @@
 * libjpeg-dev (for pillow jpeg support)
 * python-dev (for building various pip packages like pillow, pycrypto)
 * imagemagick (for Pillow’s image.show() method to work)
-
+* redis-server { 5 }
 
 ## Database Initialization
 
@@ -71,10 +71,17 @@ include <path-to-your-local-openshiksha-cabinet-repository>/devops/nginx.compile
 2. Navigate to root directory of local openshiksha-cabinet repository
 2. `scripts/run.sh`
 
-## Run Django project
+## Run Application
 
 1. `scripts/collab/update.sh`
-2. `python manage.py runserver`
+2. Start Celery worker and beat processes in separate shells
+
+```
+celery -A openshiksha worker -l info
+celery -A openshiksha beat -l info -S django
+```
+
+3. `python manage.py runserver`
 
 
 ## Standard Accounts
