@@ -156,3 +156,14 @@ sudo vi /etc/hosts
 
 9. Access the local deployment at http://openshiksha-local.org
 
+10. Optional - Install Kubernetes Dashboard to monitor local cluster
+
+```
+microk8s kubectl create namespace kubernetes-dashboard
+
+# From repo root dir
+microk8s helm3 install kubernetes-dashboard kubernetes-dashboard -n kubernetes-dashboard --set kubernetes-dashboard.ingress.hosts[0]=k8s.openshiksha-local.org
+```
+
+Then add host override for k8s.openshiksha-local.org in /etc/hosts (same value as host override for openshiksha-local.org added above)
+
