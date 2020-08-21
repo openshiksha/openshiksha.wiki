@@ -47,6 +47,8 @@ doctl kubernetes cluster kubeconfig save <cluster-name>
 kubectl create secret generic mysql-credentials --from-literal mysql-root-password='<root-password>' --from-literal mysql-password='<app-password>' --from-literal mysql-replication-password='<replication-password>'
 
 kubectl create secret generic openshiksha-secret --from-literal secret-key='<secret-key>' --from-literal email-host-password='<email-host-password>' --from-literal superuser-password='<superuser-password>' --from-literal school-admin-password='<openshiksha-school-admin-password>'
+
+kubectl create secret generic redis-credentials --from-literal redis-password='<redis-password>'
  
 kubectl create secret generic regcred --from-file=.dockerconfigjson=$HOME/.docker/config.json --type=kubernetes.io/dockerconfigjson      
 ```
@@ -135,6 +137,8 @@ microk8s ctr images ls
 microk8s kubectl create secret generic mysql-credentials --from-literal mysql-root-password='<root-password>' --from-literal mysql-password='<app-password>' --from-literal mysql-replication-password='<replication-password>'
 
 microk8s kubectl create secret generic openshiksha-secret --from-literal secret-key='<secret-key>' --from-literal email-host-password='<email-host-password>' --from-literal superuser-password='<superuser-password>' --from-literal school-admin-password='<openshiksha-school-admin-password>'
+
+microk8s kubectl create secret generic redis-credentials --from-literal redis-password='<redis-password>'
 ```
 
 7. Install the openshiksha helm chart provided by [openshiksha-helm](https://github.com/openshiksha/openshiksha-helm)
