@@ -98,7 +98,7 @@ To automatically deploy openshiksha and openshiksha-cabinet builds to a newly de
 
 **NOTE**: Make sure the above secrets are accessible to both the openshiksha and openshiksha-cabinet repos
 
-### Local Reproduction of Production Environment (Ubuntu)
+## Local Reproduction of Production Environment (Ubuntu)
 
 1. Install microk8s
 
@@ -160,7 +160,7 @@ sudo vi /etc/hosts
 
 9. Access the local deployment at http://openshiksha-local.org
 
-10. Optional - Install Kubernetes Dashboard to monitor local cluster
+### Kubernetes Dashboard for monitoring local cluster (Optional)
 
 ```
 microk8s kubectl create namespace kubernetes-dashboard
