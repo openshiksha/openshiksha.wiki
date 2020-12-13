@@ -41,15 +41,20 @@ doctl auth init
 doctl kubernetes cluster kubeconfig save <cluster-name>
 ```
 
+### Create namespace for deployment
+
+```bash
+kubectl create namespace <qa|prod>
+# use the namespace for subsequent commands
+kubectl config set-context --current --namespace=<qa|prod>
+```
+
 ### Setup secrets
 
 ```bash
-kubectl create secret generic mysql-credentials --from-literal mysql-root-password='<root-password>' --from-literal mysql-password='<app-password>' --from-literal mysql-replication-password='<replication-password>'
-
-kubectl create secret generic openshiksha-secret --from-literal secret-key='<secret-key>' --from-literal email-host-password='<email-host-password>' --from-literal superuser-password='<superuser-password>' --from-literal school-admin-password='<openshiksha-school-admin-password>'
-
-kubectl create secret generic redis-credentials --from-literal redis-password='<redis-password>'
- 
+kubectl create secret generic mysql-credentials --from-literal mysql-root-password='<root-password>' --from-literal mysql-password='<app-password>' --from-literal mysql-replication-password='<replication-password>' && \
+kubectl create secret generic openshiksha-secret --from-literal secret-key='<secret-key>' --from-literal email-host-password='<email-host-password>' --from-literal superuser-password='<superuser-password>' --from-literal school-admin-password='<openshiksha-school-admin-password>' && \
+kubectl create secret generic redis-credentials --from-literal redis-password='<redis-password>' && \
 kubectl create secret generic regcred --from-file=.dockerconfigjson=$HOME/.docker/config.json --type=kubernetes.io/dockerconfigjson      
 ```
 
@@ -61,39 +66,44 @@ First install the cert-manager helm chart provided by [openshiksha-helm](https:/
 kubectl create namespace cert-manager
 
 # From repo root dir
-helm install cert-manager cert-manager --namespace cert-manager --render-subchart-notes
+helm install cert-manager charts/cert-manager --namespace cert-manager --render-subchart-notes
 ```
 
 Then install the openshiksha helm chart provided by [openshiksha-helm](https://github.com/openshiksha/openshiksha-helm)
 
 ```
 # From repo root dir
-helm install <release-name> openshiksha --render-subchart-notes --set host=<website-hostname> --set tag=<qa|prod>
+helm install <qa|prod> charts/openshiksha --render-subchart-notes --set host=<website-hostname> --set tag=<qa|prod>
 ```
 
 ### Deploy Updated Helm Chart
 
 ```
 # From repo root dir
-helm upgrade <release-name> openshiksha --render-subchart-notes --set host=<website-hostname> --set tag=<qa|prod>
-```
-
-### Check the External IP address exposed by the nginx-ingress to access the Application
-
-```
-kubectl get services
+helm upgrade <qa|prod> charts/openshiksha --render-subchart-notes --set host=<website-hostname> --set tag=<qa|prod>
 ```
 
 ### DNS setup
 
+Check the External IP address exposed by the nginx-ingress to access the Application
+
+```bash
+kubectl get services
+```
+
 The External IP address obtained in the previous step should be set as the DNS A Record value.
+
+### Test Deployment (Optional)
+
+```bash
+helm test <qa|prod>
+```
 
 ### CI/CD Integration
 
 To automatically deploy openshiksha and openshiksha-cabinet builds to a newly deployed cluster, update the following secrets in Github with the values for the new cluster:
 
 * `<ENV>_CLUSTER_NAME` - cluster name in DigitalOcean for new cluster 
-* `<ENV>_CLUSTER_RELEASE` - release name used while installing openshiksha helm chart
 * `DIGITALOCEAN_ACCESS_TOKEN` - Personal Access Token generated from DigitalOcean Cloud Console
 
 **NOTE**: Make sure the above secrets are accessible to both the openshiksha and openshiksha-cabinet repos
@@ -131,7 +141,15 @@ docker pull docker.pkg.github.com/openshiksha/openshiksha/openshiksha:$ENV_TAG &
 microk8s ctr images ls
 ```
 
-6. Setup secrets
+6. Create namespace for deployment
+
+```bash
+microk8s kubectl create namespace local
+# use the namespace for subsequent commands
+kubectl config set-context --current --namespace=local
+```
+
+7. Setup secrets
 
 ```bash
 microk8s kubectl create secret generic mysql-credentials --from-literal mysql-root-password='<root-password>' --from-literal mysql-password='<app-password>' --from-literal mysql-replication-password='<replication-password>'
@@ -141,14 +159,14 @@ microk8s kubectl create secret generic openshiksha-secret --from-literal secret-
 microk8s kubectl create secret generic redis-credentials --from-literal redis-password='<redis-password>'
 ```
 
-7. Install the openshiksha helm chart provided by [openshiksha-helm](https://github.com/openshiksha/openshiksha-helm)
+8. Install the openshiksha helm chart provided by [openshiksha-helm](https://github.com/openshiksha/openshiksha-helm)
 
 ```
 # From repo root dir
-microk8s helm3 install <release-name> openshiksha --set host=openshiksha-local.org --set tag=<qa|prod> --set ingress.tls=false --set ingress.legacyHostEnabled=false --set image.pullPolicy=IfNotPresent
+microk8s helm3 install local charts/openshiksha --set host=openshiksha-local.org --set tag=<qa|prod> --set ingress.tls=false --set image.pullPolicy=IfNotPresent
 ```
 
-8. Add host override for Load Balancer IP Address exposed by the nginx-ingress to access the Application
+9. Add host override for Load Balancer IP Address exposed by the nginx-ingress to access the Application
 
 ```
 microk8s kubectl get services
@@ -158,7 +176,7 @@ sudo vi /etc/hosts
 <copied-IP-address> openshiksha-local.org
 ```
 
-9. Access the local deployment at http://openshiksha-local.org
+10. Access the local deployment at http://openshiksha-local.org
 
 ### Kubernetes Dashboard for monitoring local cluster (Optional)
 
@@ -166,7 +184,7 @@ sudo vi /etc/hosts
 microk8s kubectl create namespace kubernetes-dashboard
 
 # From repo root dir
-microk8s helm3 install kubernetes-dashboard kubernetes-dashboard -n kubernetes-dashboard --set kubernetes-dashboard.ingress.hosts[0]=k8s.openshiksha-local.org
+microk8s helm3 install dash charts/kubernetes-dashboard -n kubernetes-dashboard --set kubernetes-dashboard.ingress.hosts[0]=k8s.openshiksha-local.org
 ```
 
 Then add host override for k8s.openshiksha-local.org in /etc/hosts (same value as host override for openshiksha-local.org added above)
