@@ -86,7 +86,7 @@ kubectl get services
 
 ### DNS setup
 
-The External IP address obtained in the previous step should be set as the DNS A Record value. The default openshiksha helm chart configuration enables access at the `www.` subdomain. If the default configuration is deployed, ensure that another DNS A Record is created for the `www.` subdomain, pointing to the same IP address.
+The External IP address obtained in the previous step should be set as the DNS A Record value.
 
 ### CI/CD Integration
 
