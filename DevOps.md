@@ -60,11 +60,18 @@ kubectl create secret generic regcred --from-file=.dockerconfigjson=$HOME/.docke
 
 ### Install Helm Charts
 
-First install the cert-manager helm chart provided by [openshiksha-helm](https://github.com/openshiksha/openshiksha-helm) into a `cert-manager` namespace
+First install the nginx-ingress-controller chart into the `nginx` namespace
+
+```bash
+kubectl create namespace nginx
+helm repo add bitnami https://charts.bitnami.com/bitnami
+helm install nginx bitnami/nginx-ingress-controller -n nginx
+```
+
+Then install the cert-manager helm chart provided by [openshiksha-helm](https://github.com/openshiksha/openshiksha-helm) into a `cert-manager` namespace
 
 ```
 kubectl create namespace cert-manager
-
 # From repo root dir
 helm install cert-manager charts/cert-manager --namespace cert-manager --render-subchart-notes
 ```
@@ -141,7 +148,15 @@ docker pull docker.pkg.github.com/openshiksha/openshiksha/openshiksha:$ENV_TAG &
 microk8s ctr images ls
 ```
 
-6. Create namespace for deployment
+6. Install the nginx-ingress-controller chart into the `nginx` namespace
+
+```bash
+kubectl create namespace nginx
+helm repo add bitnami https://charts.bitnami.com/bitnami
+helm install nginx bitnami/nginx-ingress-controller -n nginx
+```
+
+7. Create namespace for deployment
 
 ```bash
 microk8s kubectl create namespace local
@@ -149,7 +164,7 @@ microk8s kubectl create namespace local
 kubectl config set-context --current --namespace=local
 ```
 
-7. Setup secrets
+8. Setup secrets
 
 ```bash
 microk8s kubectl create secret generic mysql-credentials --from-literal mysql-root-password='<root-password>' --from-literal mysql-password='<app-password>' --from-literal mysql-replication-password='<replication-password>'
@@ -159,14 +174,14 @@ microk8s kubectl create secret generic openshiksha-secret --from-literal secret-
 microk8s kubectl create secret generic redis-credentials --from-literal redis-password='<redis-password>'
 ```
 
-8. Install the openshiksha helm chart provided by [openshiksha-helm](https://github.com/openshiksha/openshiksha-helm)
+9. Install the openshiksha helm chart provided by [openshiksha-helm](https://github.com/openshiksha/openshiksha-helm)
 
 ```
 # From repo root dir
 microk8s helm3 install local charts/openshiksha --set host=openshiksha-local.org --set tag=<qa|prod> --set ingress.tls=false --set image.pullPolicy=IfNotPresent
 ```
 
-9. Add host override for Load Balancer IP Address exposed by the nginx-ingress to access the Application
+10. Add host override for Load Balancer IP Address exposed by the nginx-ingress to access the Application
 
 ```
 microk8s kubectl get services
@@ -176,7 +191,7 @@ sudo vi /etc/hosts
 <copied-IP-address> openshiksha-local.org
 ```
 
-10. Access the local deployment at http://openshiksha-local.org
+11. Access the local deployment at http://openshiksha-local.org
 
 ### Kubernetes Dashboard for monitoring local cluster (Optional)
 
