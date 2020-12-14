@@ -95,7 +95,7 @@ helm upgrade <qa|prod> charts/openshiksha --render-subchart-notes --set host=<we
 Check the External IP address exposed by the nginx-ingress to access the Application
 
 ```bash
-kubectl get services
+kubectl get services -n nginx
 ```
 
 The External IP address obtained in the previous step should be set as the DNS A Record value.
@@ -184,7 +184,7 @@ microk8s helm3 install local charts/openshiksha --set host=openshiksha-local.org
 10. Add host override for Load Balancer IP Address exposed by the nginx-ingress to access the Application
 
 ```
-microk8s kubectl get services
+microk8s kubectl get services -n nginx
 # copy the Cluster IP value for the Load Balancer
 sudo vi /etc/hosts
 # Add the following line at the end of the file
