@@ -151,9 +151,9 @@ microk8s ctr images ls
 6. Install the nginx-ingress-controller chart into the `nginx` namespace
 
 ```bash
-kubectl create namespace nginx
-helm repo add bitnami https://charts.bitnami.com/bitnami
-helm install nginx bitnami/nginx-ingress-controller -n nginx
+microk8s kubectl create namespace nginx
+microk8s helm3 repo add bitnami https://charts.bitnami.com/bitnami
+microk8s helm3 install nginx bitnami/nginx-ingress-controller -n nginx
 ```
 
 7. Create namespace for deployment
@@ -161,7 +161,7 @@ helm install nginx bitnami/nginx-ingress-controller -n nginx
 ```bash
 microk8s kubectl create namespace local
 # use the namespace for subsequent commands
-kubectl config set-context --current --namespace=local
+microk8s kubectl config set-context --current --namespace=local
 ```
 
 8. Setup secrets
